@@ -3,11 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Xiangyi Zheng (郑翔益)</title>
-<meta name="keywords" content="Xiangyi Zheng, Zheng Xiangyi, 郑翔益, Beihang University, JulienZHENG" />
-<meta name="description" content="Personal academic homepage of Xiangyi Zheng." />
-<!-- TODO: 替换为你的头像 favicon，放入 assets/ 后取消注释 -->
-<!-- <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png"> -->
+<title>Xiangyi Zheng (郑翔译)</title>
+<meta name="keywords" content="Xiangyi Zheng, Zheng Xiangyi, 郑翔译, Beihang University, JulienZHENG" />
+<meta name="description" content="Xiangyi (Julien) Zheng is a master's student at Beihang University researching embodied AI, vision-language-action models, and UAV navigation." />
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,11 +143,11 @@
     background: linear-gradient(160deg, var(--bg-soft-2), var(--accent-soft));
     border: 1px solid var(--line-soft);
     display: flex; align-items: center; justify-content: center;
-    color: var(--ink-faint); font-size: 13px; text-align: center;
+    color: var(--accent); font-size: 72px; font-weight: 600; letter-spacing: -.06em; text-align: center;
     box-shadow: var(--shadow-soft); overflow: hidden;
     margin-left: auto;
   }
-  .intro-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .intro-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
   @media (max-width: 760px) { .intro-photo { margin: 0 auto; width: 200px; height: 250px; } }
   .intro details { margin-top: 22px; }
   .intro details summary {
@@ -174,25 +172,30 @@
   /* ===== EDUCATION / EXPERIENCE（通用行式条目） ===== */
   .edu-list, .exp-list { list-style: none; border-top: 1px solid var(--line); }
   .edu-item, .exp-item {
-    display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 18px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px;
     padding: 18px 6px; border-bottom: 1px solid var(--line-soft); align-items: center;
   }
-  @media (max-width: 640px) {
-    .edu-item, .exp-item { grid-template-columns: 44px minmax(0, 1fr); }
-    .edu-side, .exp-side { grid-column: 2; }
-  }
+  .exp-item { grid-template-columns: 160px minmax(0, 1fr) auto; }
   .edu-logo-box, .exp-logo-box {
     width: 56px; height: 56px; border-radius: var(--radius-sm);
     background: var(--bg); border: 1px solid var(--line-soft);
     display: flex; align-items: center; justify-content: center;
   }
-  @media (max-width: 640px) { .edu-logo-box, .exp-logo-box { width: 44px; height: 44px; } }
+  .exp-logo-box { width: 160px; height: 80px; padding: 6px; }
   .edu-logo-box img, .exp-logo-box img { max-width: 78%; max-height: 78%; object-fit: contain; }
+  .exp-logo-box img { width: 100%; height: 100%; max-width: none; max-height: none; }
   .school, .org { font-size: 15.5px; font-weight: 600; }
   .dept, .role, .degree { font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
   .edu-side, .exp-side { text-align: right; }
   .edu-years, .exp-period { font-size: 13px; font-weight: 500; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
   .edu-place, .exp-place { font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
+  @media (max-width: 640px) {
+    .edu-item { grid-template-columns: 1fr; }
+    .edu-side { grid-column: 1; text-align: left; }
+    .exp-item { grid-template-columns: 120px minmax(0, 1fr); gap: 12px; }
+    .exp-logo-box { width: 120px; height: 60px; padding: 4px; }
+    .exp-side { grid-column: 2; text-align: left; }
+  }
 
   /* ===== PUBLICATIONS ===== */
   .pub-group { margin-bottom: 36px; }
@@ -230,6 +233,23 @@
     transition: background .18s ease, border-color .18s ease;
   }
   .pub-link:hover { background: var(--accent-soft); border-color: var(--accent); text-decoration: none; }
+  .project-feature {
+    display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: clamp(24px, 4vw, 48px); align-items: center;
+    padding: clamp(24px, 4vw, 44px);
+    background: linear-gradient(135deg, #fff 45%, #f0f5ff);
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+  .project-eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .project-title { margin-top: 10px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -.035em; }
+  .project-description { margin-top: 18px; color: var(--ink-soft); line-height: 1.7; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; list-style: none; }
+  .project-tags li { padding: 5px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 500; }
+  .project-media { min-width: 0; }
+  .project-video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-md); background: #101a2d; box-shadow: 0 20px 38px -24px rgba(18, 35, 70, .5); }
+  .project-caption { margin-top: 10px; color: var(--ink-faint); font-size: 12.5px; text-align: center; }
+  @media (max-width: 760px) { .project-feature { grid-template-columns: 1fr; } }
 
   /* ===== HONORS ===== */
   .honors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
@@ -286,10 +306,10 @@
     </button>
     <ul class="nav-links" id="nav-links">
       <li><a class="nav-link" href="#about">About</a></li>
-      <li><a class="nav-link" href="#news">News</a></li>
       <li><a class="nav-link" href="#education">Education</a></li>
       <li><a class="nav-link" href="#publications">Publications</a></li>
-      <li><a class="nav-link" href="#experience">Internships</a></li>
+      <li><a class="nav-link" href="#projects">Projects</a></li>
+      <li><a class="nav-link" href="#experience">Work Experience</a></li>
       <li><a class="nav-link" href="#honors">Honors</a></li>
     </ul>
   </div>
@@ -300,37 +320,27 @@
   <div class="wrap">
     <div class="intro-grid">
       <div class="intro-copy">
-        <h1 class="reveal">Xiangyi Zheng <span class="cn">(郑翔益)</span></h1>
+        <h1 class="reveal">Xiangyi Zheng <span class="cn">(郑翔译)</span></h1>
 
-        <!-- TODO: 填写你的身份，例如 Master Student at XXX / Research Intern at XXX -->
         <p class="intro-roles reveal reveal-d1">
           <span class="role">
-            <span class="role-title">Graduate Student</span>
+            <span class="role-title">Master's Student in Artificial Intelligence</span>
             <a href="https://www.buaa.edu.cn/" target="_blank">Beihang University</a>
           </span>
         </p>
 
-        <!-- TODO: 一句话研究宣言 / Lead -->
         <p class="intro-lead reveal reveal-d2">
-          <em>Placeholder</em> — 一句话概括你的研究方向或目标
+          From aerial autonomy to dexterous manipulation, advancing embodied intelligence for a better life.
         </p>
 
-        <!-- TODO: 简短自我介绍（3-5 行） -->
         <p class="intro-bio reveal reveal-d2">
-          Graduate student at <a href="https://www.buaa.edu.cn/" target="_blank">Beihang University</a>.
-          Research interests: <strong>TODO — 你的研究方向</strong>.
-          <!-- 建议补充：导师、代表性工作、实习/获奖亮点 -->
+          I am a master's student at <a href="https://www.buaa.edu.cn/" target="_blank">Beihang University</a>, advised by Professor Linjiang Huang and Professor Si Liu. I earned my bachelor's degree in Mathematics and Applied Mathematics at Beihang. My research focuses on <strong>embodied agents, cross-embodiment vision-language-action learning, and vision-language navigation</strong>, spanning robot manipulation and autonomous UAVs.
         </p>
 
-        <!-- TODO: 常用链接，可按需增删（Blog / Zhihu / X 等） -->
         <div class="intro-actions reveal reveal-d3">
-          <a href="mailto:TODO@example.com">
+          <a href="mailto:julien.x.zheng@outlook.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
             Email
-          </a>
-          <a href="https://scholar.google.com/" target="_blank">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a8 8 0 1 1 8-8v1h-8v-2h6.3A6.3 6.3 0 1 0 12 22Z"/><path d="M5 2h14v2H5zM7 5h10v2H7z" /><path d="M9.5 22h5v-6h-5zm1.5-4.5h2v.5h-2z"/></svg>
-            Scholar
           </a>
           <a href="https://github.com/JulienZHENG" target="_blank">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.15c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -338,36 +348,38 @@
           </a>
         </div>
 
-        <!-- TODO: 详细介绍（可折叠），中英文均可，不需要可删除 -->
-        <details class="reveal reveal-d3">
-          <summary>Detailed Profile (详细个人介绍)</summary>
+        <!-- <details class="reveal reveal-d3">
+          <summary>More about me</summary>
           <div class="bio-detail">
-            <p>TODO — 这里放更详细的自我介绍：教育背景、研究方向、代表工作、社区活动等。</p>
+            <p>I work with Python, PyTorch, ROS 1/2, Gazebo, PX4, SLAM, Docker, and Linux. I also speak French at DELF B2 level.</p>
           </div>
-        </details>
+        </details> -->
       </div>
 
-      <!-- TODO: 替换为你的照片，放 assets/photo.jpg 后改为 <img src="assets/photo.jpg" alt="Xiangyi Zheng" /> -->
-      <div class="intro-photo reveal reveal-d2">Your Photo<br />(assets/photo.jpg)</div>
+      <div class="intro-photo reveal reveal-d2"><img src="xiangyi.JPG" alt="Portrait of Xiangyi Zheng" width="2688" height="4032" fetchpriority="high" /></div>
     </div>
   </div>
 </header>
 
-<!-- ============ NEWS ============ -->
+<!-- ============ NEWS (temporarily hidden)
 <section class="block soft" id="news">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="sec-title">News</h2>
     </div>
     <ul class="news-list reveal">
-      <!-- TODO: 按时间倒序添加动态，格式如下 -->
       <li class="news-item">
-        <span class="news-date">10/2026</span>
-        <span class="news-content">TODO — 例如：One paper is accepted to <strong>CVPR 2027</strong> !</span>
+        <span class="news-date">Oct. 2025</span>
+        <span class="news-content">Leading a team in the <a href="https://mp.weixin.qq.com/s/v4jHmWek7uB8cZbvseM97Q" target="_blank" rel="noopener noreferrer">Meituan Low-Altitude Economy Intelligent Flight Challenge @IROS 2025</a>, I helped us achieve a top-7 placement out of over 100 participating teams.</span>
+      </li>
+      <li class="news-item">
+        <span class="news-date">Mar. 2025</span>
+        <span class="news-content"><a href="https://dl.acm.org/doi/abs/10.1145/3746027.3754491" target="_blank" rel="noopener noreferrer">AirStar</a> was accepted to <strong>ACM MM 2025</strong>.</span>
       </li>
     </ul>
   </div>
 </section>
+============ -->
 
 <!-- ============ EDUCATION ============ -->
 <section class="block" id="education">
@@ -376,29 +388,25 @@
       <h2 class="sec-title">Education</h2>
     </div>
     <ul class="edu-list reveal">
-      <!-- TODO: 一条教育经历一个 li。logo 图放 assets/institute/ 下，没有图可删除 edu-logo-box 那行 -->
       <li class="edu-item">
-        <div class="edu-logo-box"></div>
         <div class="edu-content">
           <div class="school"><a href="https://www.buaa.edu.cn/" target="_blank">Beihang University (BUAA)</a></div>
-          <div class="dept">TODO — 学院 / School of XXX</div>
-          <div class="degree">TODO — M.S. in XXX, supervised by Prof. XXX.</div>
+          <div class="degree">M.S. in Electronic Information (Artificial Intelligence)</div>
+          <div class="dept">Research: embodied agents, VLA, and vision-language navigation</div>
         </div>
         <div class="edu-side">
-          <div class="edu-years">Sep. 20XX — Jun. 20XX (expected)</div>
+          <div class="edu-years">Sep. 2025 — Jun. 2028 (expected)</div>
           <p class="edu-place">Beijing</p>
         </div>
       </li>
       <li class="edu-item">
-        <div class="edu-logo-box"></div>
         <div class="edu-content">
-          <div class="school">TODO — 本科学校</div>
-          <div class="dept">TODO — 学院</div>
-          <div class="degree">TODO — B.Eng. in XXX</div>
+          <div class="school"><a href="https://www.buaa.edu.cn/" target="_blank">Beihang University (BUAA)</a></div>
+          <div class="degree">B.S. in Mathematics and Applied Mathematics</div>
         </div>
         <div class="edu-side">
-          <div class="edu-years">Sep. 20XX — Jun. 20XX</div>
-          <p class="edu-place">TODO</p>
+          <div class="edu-years">Sep. 2021 — Jun. 2025</div>
+          <p class="edu-place">Beijing</p>
         </div>
       </li>
     </ul>
@@ -409,20 +417,26 @@
 <section class="block soft" id="experience">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="sec-title">Internships</h2>
+      <h2 class="sec-title">Work Experience</h2>
     </div>
     <ul class="exp-list reveal">
-      <!-- TODO: 一段实习一个 li。公司 logo 放 assets/institute/ -->
       <li class="exp-item">
-        <div class="exp-logo-box"></div>
+        <div class="exp-logo-box"><img src="logo/meituan.png" alt="Meituan logo" loading="lazy" /></div>
         <div class="exp-main">
-          <div class="org">TODO — 团队 / 公司</div>
-          <div class="role">TODO — Research Intern — 方向描述</div>
+          <div class="org">Meituan</div>
+          <div class="role">VLA Algorithm Intern · Joint training with egocentric human video and robot demonstrations for food-delivery bag packing; contributed to the MT-HOI motion–tactile benchmark</div>
         </div>
         <div class="exp-side">
-          <div class="exp-period">20XX — 20XX</div>
-          <p class="exp-place">TODO — 城市</p>
+          <div class="exp-period">Mar. 2026 — Nov. 2026</div>
         </div>
+      </li>
+      <li class="exp-item">
+        <div class="exp-logo-box"><img src="logo/sangfor.jpeg" alt="Sangfor Technologies logo" loading="lazy" /></div>
+        <div class="exp-main">
+          <div class="org">Sangfor Technologies</div>
+          <div class="role">Perception Algorithm Intern · Camera-only occupancy mapping and object detection for autonomous cleaning robots</div>
+        </div>
+        <div class="exp-side"><div class="exp-period">Jan. 2024 — Jan. 2025</div></div>
       </li>
     </ul>
   </div>
@@ -433,35 +447,71 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 class="sec-title">Publications</h2>
-      <span class="sec-sub">(* equal contribution)</span>
     </div>
 
-    <!-- TODO: 如需按主题分组，复制多个 pub-group 并给不同 id / 标题；不分组可删掉 group-head -->
     <div class="pub-group reveal">
-      <div class="pub-group-head">
-        <h3 class="pub-group-title">Publications</h3>
-      </div>
       <ul class="pub-list">
-        <!-- TODO: 一篇论文一个 li。缩略图放 assets/work/，无图时保留 pub-thumb-placeholder -->
         <li class="pub-item">
-          <div class="pub-thumb-placeholder">Figure</div>
+          <div class="pub-thumb"><img src="figure1/comap.png" alt="CoMAP Figure 1" loading="lazy" /></div>
           <div class="pub-body">
-            <div class="pub-title">TODO — Paper Title</div>
-            <div class="pub-authors">
-              <span class="self">Xiangyi Zheng</span>, TODO — Co-authors
-            </div>
-            <div class="pub-venue"><span class="venue-name">TODO — Venue / Under Review</span></div>
-            <div class="pub-links">
-              <!-- 按需保留：Project Page / Paper / arXiv / Code -->
-              <a class="pub-link" href="#" target="_blank">Project Page</a>
-              <a class="pub-link" href="#" target="_blank">Paper</a>
-              <a class="pub-link" href="#" target="_blank">arXiv</a>
-              <a class="pub-link" href="#" target="_blank">Code</a>
-            </div>
+            <div class="pub-title">CoMAP: Learning from Motion in Cross-Embodiment VLA Pretraining</div>
+            <div class="pub-authors"><span class="self">Xiangyi Zheng</span> · First author</div>
+            <div class="pub-venue"><span class="venue-name">Under review · RSS 2027</span></div>
+            <p>CoMAP learns from robot demonstrations and egocentric human videos by expressing end-effector and wrist motion as 6-DoF trajectories in the camera frame. A motion expert predicts future motion, while motion question answering describes viewpoint-relative movement. These objectives train a shared vision-language backbone alongside an action expert supervised by native robot commands, aiming to improve embodiment-specific control.</p>
+          </div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-thumb"><img src="figure1/FLIGHT.png" alt="Think Like a Pilot Figure 1" loading="lazy" /></div>
+          <div class="pub-body">
+            <div class="pub-title">Think Like a Pilot: Fine-Grained Long-Horizon UAV Navigation</div>
+            <div class="pub-authors"><span class="self">Xiangyi Zheng</span> · First author</div>
+            <div class="pub-venue"><span class="venue-name">Under review · CVPR 2027</span></div>
+            <p>Introduces a long-horizon UAV navigation benchmark with pilot-style reasoning data and a hierarchical VLM–VLA architecture for streaming perception, planning, and continuous control.</p>
+            <div class="pub-links"><a class="pub-link" href="https://buaa-colalab.github.io/FLIGHT/#top" target="_blank" rel="noopener noreferrer">Project Page</a></div>
+          </div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-thumb"><img src="figure1/airstar.png" alt="AirStar Figure 1" loading="lazy" /></div>
+          <div class="pub-body">
+            <div class="pub-title">“Hi AirStar, Guide Me to the Badminton Court.”</div>
+            <div class="pub-authors"><span class="self">Xiangyi Zheng</span> · Real-world deployment lead</div>
+            <div class="pub-venue"><span class="venue-name">ACM Multimedia 2025</span></div>
+            <p>AirStar is an interactive UAV system that connects spoken or typed requests with visual perception, hierarchical navigation, and real-world flight.</p>
+          </div>
+        </li>
+        <li class="pub-item">
+          <div class="pub-thumb"><img src="figure1/MT-HOI.png" alt="MT-HOI Figure 1" loading="lazy" /></div>
+          <div class="pub-body">
+            <div class="pub-title">MT-HOI: An Egocentric Motion–Tactile Benchmark for Hand–Object Interaction</div>
+            <div class="pub-authors"><span class="self">Xiangyi Zheng</span> · Dataset contributor</div>
+            <p>Contributed to a benchmark of approximately 100 hours and 1,800 interaction sequences spanning 454 manipulation tasks and 219 objects. It combines egocentric video, bimanual tactile sensing, optical motion capture, and frame-level hand–object contact labels.</p>
+            <div class="pub-links"><a class="pub-link" href="https://gdwang08.github.io/mt-hoi/" target="_blank" rel="noopener noreferrer">Project Page</a></div>
           </div>
         </li>
       </ul>
     </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="block soft" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 class="sec-title">Projects</h2></div>
+    <article class="project-feature reveal" aria-labelledby="airstar-title">
+      <div class="project-copy">
+        <p class="project-eyebrow">Featured project · Embodied AI</p>
+        <h3 class="project-title" id="airstar-title">AirStar<br />Interactive UAV</h3>
+        <p class="project-description">An interactive drone that turns spoken or typed requests into real-world navigation. Its cloud-side language and vision models handle planning and semantic perception, while onboard systems support localization, obstacle avoidance, and low-latency control. I led hardware and software integration for outdoor demonstrations at Beihang University's Hangzhou campus.</p>
+        <ul class="project-tags" aria-label="Project topics"><li>Vision-language navigation</li><li>Multimodal AI</li><li>Real-world deployment</li></ul>
+      </div>
+      <div class="project-media">
+          <video class="project-video" controls preload="metadata" playsinline poster="airstar-poster.jpg" aria-label="AirStar demonstration video">
+            <source src="https://buaa-colalab.github.io/airstar.github.io/static/video/mmdemo.mp4" type="video/mp4" />
+            Your browser does not support HTML video playback.
+          </video>
+        <p class="project-caption">AirStar in action · Play the demonstration</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -472,41 +522,22 @@
       <h2 class="sec-title">Honors &amp; Awards</h2>
     </div>
 
-    <!-- 方案 A：卡片式（有获奖照片时用）。照片放 assets/award/ -->
-    <!--
     <div class="honors-grid reveal">
       <div class="honor-card">
-        <div class="honor-card-media">
-          <img class="honor-card-img" src="assets/award/TODO.jpg" alt="TODO" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'" />
-        </div>
+        <div class="honor-card-media"><img class="honor-card-img" src="honor/meituan_race.jpeg" alt="Meituan Intelligent Flight Challenge award ceremony" loading="lazy" /></div>
         <div class="honor-card-body">
-          <div class="award-name">TODO — 奖项名</div>
-          <div class="award-event">TODO — 颁发机构 / 比赛</div>
+          <div class="award-name"><a href="https://mp.weixin.qq.com/s/v4jHmWek7uB8cZbvseM97Q" target="_blank" rel="noopener noreferrer">IROS 2025 VLN Challenge</a></div>
+          <div class="award-event">Top 7/100+ teams. Meituan Low-Altitude Economy Intelligent Flight Challenge ·</div>
         </div>
       </div>
     </div>
-    -->
-
-    <!-- 方案 B：行式列表（无照片时用，已默认启用） -->
-    <ul class="honor-list reveal">
-      <!-- TODO: 一条获奖一个 li -->
-      <li class="honor-row">
-        <span class="h-what"><strong>TODO — 奖项名</strong></span>
-        <span class="h-why">TODO — 颁发机构 / 比赛名 / 排名</span>
-        <span class="h-year">20XX</span>
-      </li>
-    </ul>
   </div>
 </section>
 
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap footer-inner">
-    <span>© Xiangyi Zheng · 郑翔益 · Latest updated Oct. 2026</span>
-    <span>
-      <!-- 可选：访客计数，取消注释并替换 path 为你的域名 -->
-      <!-- <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fjulienzheng.github.io%2F"><img src="https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fjulienzheng.github.io%2F&labelColor=%232ccce4&countColor=%230158f9" alt="visitors" /></a> -->
-    </span>
+    <span>© Xiangyi Zheng · 郑翔译 · Updated Dec. 2026</span>
   </div>
 </footer>
 
@@ -520,7 +551,7 @@
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
   // ===== Nav active link highlighting =====
-  const sections = ['about', 'news', 'education', 'publications', 'experience', 'honors'];
+  const sections = ['about', 'education', 'publications', 'projects', 'experience', 'honors'];
   const navLinks = new Map(
     [...document.querySelectorAll('.nav-link')].map((a) => [a.getAttribute('href').slice(1), a])
   );
